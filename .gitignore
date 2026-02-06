@@ -1,0 +1,25 @@
+# Environment variables (NEVER commit)
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.Python
+*.so
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+bot.log
+nohup.out
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
