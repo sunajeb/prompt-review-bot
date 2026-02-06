@@ -141,3 +141,34 @@ prompt-review-bot/
 **File download fails:**
 - Ensure `files:read` scope is added
 - The bot needs to be in the channel where the file is shared
+
+## Deploy to Render
+
+### Step 1: Create Render Account
+1. Go to [render.com](https://render.com) and sign up
+
+### Step 2: Create New Web Service
+1. Click **New +** → **Web Service**
+2. Connect your GitHub account
+3. Select repository: `sunajeb/prompt-review-bot`
+4. Configure:
+   - **Name:** `prompt-review-bot`
+   - **Environment:** `Python 3`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `python app.py`
+   - **Instance Type:** Free (or paid for better reliability)
+
+### Step 3: Add Environment Variables
+In Render dashboard, go to **Environment** tab and add:
+- `SLACK_APP_TOKEN` = your xapp- token
+- `SLACK_BOT_TOKEN` = your xoxb- token
+- `ANTHROPIC_API_KEY` = your sk-ant- token
+
+### Step 4: Deploy
+Click **Create Web Service**. Render will:
+1. Pull your code from GitHub
+2. Install dependencies
+3. Start the bot
+4. Keep it running 24/7
+
+The bot will automatically restart if it crashes and redeploy on git push.
